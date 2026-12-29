@@ -1,0 +1,155 @@
+/*
+ * Look of the /forever page only: an old-school fantasy RPG feel (candle-lit
+ * tavern at night, parchment by day) without borrowing any game asset.
+ *
+ * It works by overriding the site's colour tokens on <body class="forever">,
+ * so every shared component (buttons, inputs, dialogs, toasts) follows.
+ */
+
+.forever {
+  /* Day: parchment and brown ink */
+  --background: oklch(0.955 0.025 85);
+  --foreground: oklch(0.27 0.04 55);
+  --card: oklch(0.975 0.02 88);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.975 0.02 88);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.5 0.1 70);
+  --primary-foreground: oklch(0.975 0.02 88);
+  --secondary: oklch(0.91 0.035 85);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.92 0.03 85);
+  --muted-foreground: oklch(0.45 0.04 60);
+  --accent: oklch(0.9 0.04 85);
+  --accent-foreground: var(--foreground);
+  --border: oklch(0.5 0.1 70 / 28%);
+  --input: oklch(0.5 0.1 70 / 38%);
+  --ring: oklch(0.5 0.1 70);
+  /* the theme toggle in the header uses this one */
+  --sidebar-primary: var(--primary);
+
+  --forever-gold: oklch(0.47 0.1 70);
+  --forever-gold-bright: oklch(0.56 0.12 75);
+  --forever-glow: oklch(0.8 0.12 85 / 35%);
+
+  background-image: radial-gradient(
+    ellipse 80% 28rem at 50% 0,
+    var(--forever-glow),
+    transparent
+  );
+  background-repeat: no-repeat;
+}
+
+/*
+ * Header backdrop: the armory's own Stormwind background, loaded from
+ * Blizzard's servers like the avatars are. Washed out and faded into the
+ * page so it stays a backdrop.
+ */
+.forever {
+  position: relative;
+  isolation: isolate;
+}
+.forever::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 26rem;
+  z-index: -1;
+  pointer-events: none;
+  background: url("https://render.worldofwarcraft.com/profile-backgrounds/v2/armory_bg_race_human.jpg")
+    center 36% / cover no-repeat;
+  /* Day: a faded sepia print on the parchment */
+  opacity: 0.2;
+  filter: sepia(0.7) saturate(0.7);
+  mask-image: linear-gradient(180deg, #000 30%, transparent);
+}
+.dark .forever::before {
+  opacity: 0.5;
+  filter: saturate(0.7);
+}
+.dark .forever-title {
+  filter: drop-shadow(0 2px 8px oklch(0 0 0 / 60%));
+}
+
+.dark .forever {
+  /* Night: warm black and gold */
+  --background: oklch(0.16 0.012 60);
+  --foreground: oklch(0.93 0.025 85);
+  --card: oklch(0.205 0.015 60);
+  --popover: oklch(0.205 0.015 60);
+  --primary: oklch(0.8 0.13 85);
+  --primary-foreground: oklch(0.22 0.04 70);
+  --secondary: oklch(0.27 0.02 60);
+  --muted: oklch(0.245 0.015 60);
+  --muted-foreground: oklch(0.74 0.03 80);
+  --accent: oklch(0.32 0.03 70);
+  --border: oklch(0.8 0.13 85 / 20%);
+  --input: oklch(0.8 0.13 85 / 28%);
+  --ring: oklch(0.8 0.13 85);
+
+  --forever-gold: oklch(0.82 0.13 85);
+  --forever-gold-bright: oklch(0.92 0.1 90);
+  --forever-glow: oklch(0.8 0.13 85 / 9%);
+}
+
+/* Engraved capitals for titles, names and levels */
+.forever-display {
+  font-family: var(--font-display), serif;
+  letter-spacing: 0.04em;
+}
+
+.forever-gold {
+  color: var(--forever-gold);
+}
+
+.forever-title {
+  font-family: var(--font-display), serif;
+  letter-spacing: 0.08em;
+  background: linear-gradient(
+    180deg,
+    var(--forever-gold-bright),
+    var(--forever-gold)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* A line, a diamond, a line */
+.forever-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--forever-gold);
+}
+.forever-rule::before,
+.forever-rule::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+}
+.forever-rule::before {
+  max-width: 3rem;
+  background: currentColor;
+}
+.forever-rule::after {
+  background: linear-gradient(90deg, currentColor, transparent);
+}
+.forever-rule > span {
+  width: 0.45rem;
+  height: 0.45rem;
+  rotate: 45deg;
+  background: currentColor;
+}
+
+/* Panels and cards: a thin gold edge with a soft inner highlight */
+.forever-frame {
+  background-image: linear-gradient(
+    180deg,
+    oklch(1 0 0 / 4%),
+    transparent 40%
+  );
+  box-shadow:
+    inset 0 0 0 1px oklch(1 0 0 / 3%),
+    0 1px 2px oklch(0 0 0 / 12%);
+}

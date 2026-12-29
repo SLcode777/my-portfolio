@@ -40,3 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 games-api.md
+
+# /forever local storage (dev only)
+/.data
