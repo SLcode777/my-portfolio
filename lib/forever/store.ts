@@ -97,6 +97,21 @@ async function writeAllToFile(all: Record<string, Character>) {
   await writeFile(FILE, JSON.stringify(all, null, 2));
 }
 
+// A change is "read the whole file, edit, write it back". Two at once would
+// overwrite each other (a refresh updates several characters in parallel), so
+// they run one after the other.
+let fileQueue: Promise<unknown> = Promise.resolve();
+
+function changeFile(edit: (all: Record<string, Character>) => void): Promise<void> {
+  const run = fileQueue.then(async () => {
+    const all = await readAllFromFile();
+    edit(all);
+    await writeAllToFile(all);
+  });
+  fileQueue = run.catch(() => {});
+  return run;
+}
+
 export async function listCharacters(): Promise<Character[]> {
   if (storedInFile()) return Object.values(await readAllFromFile());
   const client = await redisClient();
@@ -114,9 +129,9 @@ export async function listCharacters(): Promise<Character[]> {
 
 export async function saveCharacter(character: Character): Promise<void> {
   if (storedInFile()) {
-    const all = await readAllFromFile();
-    all[character.id] = character;
-    return writeAllToFile(all);
+    return changeFile((all) => {
+      all[character.id] = character;
+    });
   }
   const client = await redisClient();
   if (client) {
@@ -128,9 +143,9 @@ export async function saveCharacter(character: Character): Promise<void> {
 
 export async function deleteCharacter(id: string): Promise<void> {
   if (storedInFile()) {
-    const all = await readAllFromFile();
-    delete all[id];
-    return writeAllToFile(all);
+    return changeFile((all) => {
+      delete all[id];
+    });
   }
   const client = await redisClient();
   if (client) {

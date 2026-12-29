@@ -197,5 +197,6 @@ export function parseCharacterPage(html: string, pageUrl: string): ArmoryData {
     guild: str(c.guild?.name),
     avatar: image(c.avatar?.url ?? c.media?.avatar?.url),
     render: image(c.media?.["main-raw"]?.url),
+    background: image(c.render?.background?.url),
   };
 }

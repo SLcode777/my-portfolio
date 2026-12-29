@@ -38,6 +38,11 @@ export interface ArmoryData {
   avatar: string | null;
   /** full-body transparent render */
   render: string | null;
+  /**
+   * The scenery the armory shows behind the character. Missing on characters
+   * saved before this field existed, until their next refresh.
+   */
+  background?: string | null;
 }
 
 export interface Character extends CharacterRef, ArmoryData {

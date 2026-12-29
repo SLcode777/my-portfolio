@@ -31,7 +31,8 @@ export async function POST() {
     const characters = await listCharacters();
     const cutoff = Date.now() - MIN_AGE_MS;
     const queue = characters
-      .filter((c) => Date.parse(c.checkedAt) < cutoff)
+      // `background` was added later: fetch it now for characters saved before.
+      .filter((c) => Date.parse(c.checkedAt) < cutoff || c.background === undefined)
       .sort((a, b) => Date.parse(a.checkedAt) - Date.parse(b.checkedAt))
       .slice(0, MAX_PER_CALL);
 

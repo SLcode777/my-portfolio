@@ -223,7 +223,9 @@ export function ForeverBoard() {
       const oldest = Math.min(
         ...payload.characters.map((c) => Date.parse(c.checkedAt)),
       );
-      if (Date.now() - oldest > AUTO_REFRESH_AFTER_MS) void refresh(true);
+      // Same for characters saved before the gallery scenery existed.
+      const incomplete = payload.characters.some((c) => c.background === undefined);
+      if (incomplete || Date.now() - oldest > AUTO_REFRESH_AFTER_MS) void refresh(true);
     } catch (err) {
       setLoadError(err instanceof Error ? err.message : "Chargement impossible.");
     }
@@ -828,11 +830,16 @@ function GalleryView({
         const color = classColor(c);
         return (
           // Always dark, whatever the theme: the renders are made for it.
+          // Behind the character: the armory's scenery, or a gradient in the
+          // class colour when there is none.
           <article
             key={c.id}
-            className="relative aspect-[3/4] overflow-hidden border text-white"
+            className="relative aspect-[3/4] overflow-hidden border bg-cover bg-[position:30%_50%] text-white"
             style={{
-              background: `linear-gradient(165deg, color-mix(in oklab, ${color} 42%, #0c0c12), #0c0c12 72%)`,
+              backgroundColor: "#0c0c12",
+              backgroundImage: c.background
+                ? `url("${c.background}")`
+                : `linear-gradient(165deg, color-mix(in oklab, ${color} 42%, #0c0c12), #0c0c12 72%)`,
             }}
           >
             {(c.render ?? c.avatar) && (
